@@ -367,7 +367,6 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
     // (dynamic import: 'server-only' needs the react-server condition, see package.json scripts)
     const { LocalDiskStorageProvider } = await import('../server/storage');
     const storage = new LocalDiskStorageProvider();
-    const demoPng = makeDemoSignaturePng();
 
     for (const item of demoRequests) {
       const isTyped = item.signatureKind === 'typed';
@@ -376,7 +375,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
       if (isTyped) {
         await storage.put(signatureRef, Buffer.from(typedText, 'utf8'), 'text/plain');
       } else {
-        await storage.put(signatureRef, demoPng, 'image/png');
+        await storage.put(signatureRef, makeDemoSignaturePng(`${item.firstName} ${item.lastName}`), 'image/png');
       }
 
       const reviewed = item.status !== 'pending_review';
