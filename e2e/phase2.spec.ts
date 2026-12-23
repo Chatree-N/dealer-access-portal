@@ -60,7 +60,7 @@ test.describe('Phase 2 Form', () => {
 
     // Step 3: Consent & Signature
     await checkAxe(page);
-    await page.getByLabel(/I have read and agree to the terms and conditions/).check();
+    await page.getByLabel(/I have read and agree to the Consent & Privacy Notice above/).check();
     await page.getByRole('button', { name: /type your name instead/i }).click();
     await page.getByLabel(/Signature \(typed\)/).fill('Happy Path');
 
@@ -269,7 +269,7 @@ test.describe('Phase 2 Form', () => {
         lastName: 'Body',
         email: 'large.body@test-e2e.example',
         consent: true,
-        consentVersion: 'v0-draft',
+        consentVersion: 'v1',
         signature: { kind: 'typed', value: 'Large Body' },
         proof: 'dummy-proof',
         padding: largePadding,

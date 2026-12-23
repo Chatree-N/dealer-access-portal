@@ -83,11 +83,11 @@ test.describe('Admin Backend API End-to-End Tests (Phase 4A)', () => {
          consent_text_version, consent_at, signature_kind, signature_ref,
          status, proof_jti, domain_mismatch
        ) VALUES
-       ($1, $2, 'Test', 'Approvee', $3, 'v0-draft', NOW(), 'drawn', $4, 'pending_review', $5, false),
-       ($6, $2, 'Test', 'Rejectee', $7, 'v0-draft', NOW(), 'typed', $21, 'pending_review', $8, false),
-       ($9, $2, 'Test', 'EmptyBody', $10, 'v0-draft', NOW(), 'drawn', $11, 'pending_review', $12, false),
-       ($13, $2, 'Test', 'RoomOverride', $14, 'v0-draft', NOW(), 'drawn', $15, 'pending_review', $16, false),
-       ($17, $2, 'Test', 'BadJson', $18, 'v0-draft', NOW(), 'drawn', $19, 'pending_review', $20, false)`,
+       ($1, $2, 'Test', 'Approvee', $3, 'v1', NOW(), 'drawn', $4, 'pending_review', $5, false),
+       ($6, $2, 'Test', 'Rejectee', $7, 'v1', NOW(), 'typed', $21, 'pending_review', $8, false),
+       ($9, $2, 'Test', 'EmptyBody', $10, 'v1', NOW(), 'drawn', $11, 'pending_review', $12, false),
+       ($13, $2, 'Test', 'RoomOverride', $14, 'v1', NOW(), 'drawn', $15, 'pending_review', $16, false),
+       ($17, $2, 'Test', 'BadJson', $18, 'v1', NOW(), 'drawn', $19, 'pending_review', $20, false)`,
       [
         reqIdApprove,
         branchId,

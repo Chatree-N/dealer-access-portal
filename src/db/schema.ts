@@ -99,7 +99,7 @@ export const roomToDealerRegion = pgTable(
 
 // 6. Consent Texts
 export const consentTexts = pgTable('consent_texts', {
-  version: text('version').primaryKey(), // e.g. 'v0-draft'
+  version: text('version').primaryKey(), // e.g. 'v1'
   content: text('content').notNull(),
   activeFrom: timestamp('active_from', { withTimezone: true }).defaultNow().notNull(),
   activeTo: timestamp('active_to', { withTimezone: true }),

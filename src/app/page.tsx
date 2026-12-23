@@ -11,6 +11,7 @@ import {
   step1Schema, step2Schema, step3Schema, LookupResult, OtpState, OTP_RULES 
 } from "@/lib/schema";
 import { toggleSignatureMode } from "@/lib/logic";
+import { CONSENT_SECTIONS, CONSENT_SUBTITLE, CONSENT_TITLE, CONSENT_VERSION } from "@/lib/consent";
 
 export type FormInitialState = {
   step?: number;
@@ -330,7 +331,7 @@ export function RequestForm({ initialState = {} }: { initialState?: FormInitialS
           lastName: form2.getValues("lastName"),
           email: watchedEmail,
           consent: data.consent,
-          consentVersion: "v0-draft",
+          consentVersion: CONSENT_VERSION,
           signature: {
             kind: data.signature.type,
             value: data.signature.value,
@@ -396,7 +397,7 @@ export function RequestForm({ initialState = {} }: { initialState?: FormInitialS
               <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"></path>
               <path d="m9 12 2 2 4-4"></path>
             </svg>
-            <span>Your details are used only to verify eligibility.</span>
+            <span>Your details are used only to verify your eligibility and arrange access.</span>
           </div>
         </aside>
 
@@ -630,9 +631,30 @@ export function RequestForm({ initialState = {} }: { initialState?: FormInitialS
                   <p className="text-[#4B5563] mt-1">Review the terms, confirm, and sign to submit.</p>
                 </div>
 
-                <div className="bg-[#FAFAFB] border border-[#E5E7EB] p-4 rounded-[12px] h-[150px] overflow-y-auto text-sm text-[#4B5563]">
-                  v0-draft [Legal to confirm]<br/><br/>
-                  By proceeding, you consent to the collection and use of your personal data…
+                <div
+                  role="region"
+                  aria-label="Consent and privacy notice"
+                  tabIndex={0}
+                  className="bg-[#FAFAFB] border border-[#E5E7EB] px-5 py-4 rounded-[12px] h-[240px] overflow-y-auto text-[14px] leading-[22px] text-[#374151] focus:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(109,63,224,.5)]"
+                >
+                  <h2 className="text-[15px] font-bold text-[#0F1220]">{CONSENT_TITLE}</h2>
+                  <p className="text-[13px] text-[#4B5563]">{CONSENT_SUBTITLE}</p>
+                  {CONSENT_SECTIONS.map((section) => (
+                    <section key={section.heading} className="mt-3">
+                      <h3 className="text-[14px] font-semibold text-[#0F1220]">{section.heading}</h3>
+                      {section.blocks.map((block, i) =>
+                        block.type === "p" ? (
+                          <p key={i} className="mt-1">{block.text}</p>
+                        ) : (
+                          <ul key={i} className="mt-1 list-disc space-y-0.5 pl-5">
+                            {block.items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        )
+                      )}
+                    </section>
+                  ))}
                 </div>
 
                 <label className="flex items-start gap-3 cursor-pointer group">
@@ -640,7 +662,7 @@ export function RequestForm({ initialState = {} }: { initialState?: FormInitialS
                     <input type="checkbox" className="w-[22px] h-[22px] accent-[#6D3FE0] rounded cursor-pointer" {...form3.register("consent")} />
                   </div>
                   <span className="text-[15px] leading-[22px] text-[#4B5563]">
-                    I have read and agree to the terms and conditions. <a href="#" className="text-[#6D3FE0] font-semibold hover:underline">[Legal to confirm] Privacy Policy</a>.
+                    I have read and agree to the Consent &amp; Privacy Notice above.
                   </span>
                 </label>
                 {form3.formState.errors.consent && (

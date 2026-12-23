@@ -60,7 +60,7 @@ test.describe('Admin UI', () => {
       await client.query(
         `INSERT INTO requests (id, branch_id, first_name, last_name, email, email_verified_at, consent_text_version,
            consent_at, signature_kind, signature_ref, status, room_id, domain_mismatch, created_at, proof_jti, invite_sent_at)
-         VALUES ($1,$2,$3,$4,$5,NOW(),'v0-draft',NOW(),$6,$7,$8::request_status,$9,$10, NOW() + ($11 || ' seconds')::interval, $12,
+         VALUES ($1,$2,$3,$4,$5,NOW(),'v1',NOW(),$6,$7,$8::request_status,$9,$10, NOW() + ($11 || ' seconds')::interval, $12,
            CASE WHEN $8::request_status = 'invite_sent' THEN NOW() ELSE NULL END)`,
         [id, branch, first, last, email, kind, ref, status, room, mismatch, String(offset++), `jti-ui-${id}`]
       );

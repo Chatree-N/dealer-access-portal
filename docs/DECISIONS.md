@@ -236,3 +236,10 @@ This file tracks significant technical and architectural decisions made througho
     - Room URLs and invite links NEVER appear anywhere in list or detail responses (only room ID and room name are exposed).
 - **Known Limitations:**
   - Admin UI (Phase 4B: login, list, detail) is implemented; dialogs/toasts are hand-rolled and the session is stateless (see ADR 19).
+
+## 21. Consent notice and PDPA alignment
+- **Decision:** One source of truth, `src/lib/consent.ts` (`CONSENT_VERSION = 'v1'`, structured sections for rendering, `CONSENT_TEXT` for storage). Step 3 renders the full notice in a keyboard-scrollable region; `seed.ts` stores the same text in `consent_texts` and closes older versions. Submissions record the version and time of consent.
+- **Not legal advice:** The text is a fictional demo (company, contact address and retention periods are invented). A real deployment needs review by qualified counsel and a Thai-language version (the UI is English-only per ADR 15).
+- **Retention is policy, not behaviour:** The retention periods in the notice (rejected requests 90 days, approved requests access + 12 months) are policy statements. Automated deletion of request records is out of scope for the demo; `pnpm db:purge` only removes expired OTP rows and rate-limit counters older than 1 day, and it must be run manually.
+- **Verified against the code:** stored per request are first/last name, email, branch, signature (file), consent version and time, a hashed IP and the user-agent string (truncated to 500 characters). The invite link is only sent by email; nothing the requester enters is sent to LINE.
+- **Known gaps in the notice (not listed there):** the review decision stores an internal free-text rejection reason, the reviewing admin id and an audit trail of status changes, plus a derived "domain mismatch" flag. They fall under "a record of our decision" but are not itemised.

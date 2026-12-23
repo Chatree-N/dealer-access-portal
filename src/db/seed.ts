@@ -1,7 +1,8 @@
 import { drizzle, NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { sql, eq, inArray } from 'drizzle-orm';
+import { sql, eq, inArray, and, ne, isNull } from 'drizzle-orm';
 import { Pool } from 'pg';
 import { makeDemoSignaturePng } from './demo-png';
+import { CONSENT_TEXT, CONSENT_VERSION } from '../lib/consent';
 import * as schema from './schema';
 import seedData from '../../fixtures/seed-data.json';
 import roomsData from '../../fixtures/server-only/rooms.json';
@@ -114,13 +115,12 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
     });
   console.log(`✓ Seeded ${branchValues.length} branches`);
 
-  // 6. Consent Text (active "v0-draft [Legal to confirm]")
+  // 6. Consent text (single source of truth: src/lib/consent.ts); older versions are closed
   await targetDb
     .insert(schema.consentTexts)
     .values({
-      version: 'v0-draft',
-      content:
-        'v0-draft [Legal to confirm]\n\nBy proceeding, you consent to the collection and use of your personal data for branch verification and Line OpenChat access provisioning.',
+      version: CONSENT_VERSION,
+      content: CONSENT_TEXT,
       activeFrom: new Date('2026-01-01T00:00:00.000Z'),
       activeTo: null,
     })
@@ -129,9 +129,14 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
       set: {
         content: sql.raw('excluded.content'),
         activeFrom: sql.raw('excluded.active_from'),
+        activeTo: sql`NULL`,
       },
     });
-  console.log('✓ Seeded active consent text (v0-draft)');
+  await targetDb
+    .update(schema.consentTexts)
+    .set({ activeTo: new Date() })
+    .where(and(ne(schema.consentTexts.version, CONSENT_VERSION), isNull(schema.consentTexts.activeTo)));
+  console.log(`✓ Seeded active consent text (${CONSENT_VERSION})`);
 
   // 6b. Admin User from env (if present)
   const adminEmail = process.env.ADMIN_EMAIL;
@@ -188,7 +193,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Rattana',
         email: 'anchalee.r@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-18T09:40:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-18T09:42:00.000Z'),
         signatureKind: 'drawn' as const,
         signatureRef: 'demo-anchalee-drawn',
@@ -203,7 +208,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Sombat',
         email: 'preecha.s@mailbox.example',
         emailVerifiedAt: new Date('2026-06-18T09:13:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-18T09:15:00.000Z'),
         signatureKind: 'typed' as const,
         signatureRef: 'Preecha Sombat',
@@ -218,7 +223,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Chaiyo',
         email: 'napat.c@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-17T16:18:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-17T16:20:00.000Z'),
         signatureKind: 'typed' as const,
         signatureRef: 'Napat Chaiyo',
@@ -234,7 +239,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Boonmee',
         email: 'kanda.b@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-17T11:01:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-17T11:03:00.000Z'),
         signatureKind: 'drawn' as const,
         signatureRef: 'demo-kanda-drawn',
@@ -251,7 +256,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Suksan',
         email: 'wirat.s@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-17T09:45:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-17T09:48:00.000Z'),
         signatureKind: 'drawn' as const,
         signatureRef: 'demo-wirat-drawn',
@@ -266,7 +271,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Dee',
         email: 'sasithorn.d@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-16T15:28:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-16T15:30:00.000Z'),
         signatureKind: 'typed' as const,
         signatureRef: 'Sasithorn Dee',
@@ -282,7 +287,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Mee',
         email: 'thanakorn.m@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-16T10:10:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-16T10:12:00.000Z'),
         signatureKind: 'drawn' as const,
         signatureRef: 'demo-thanakorn-drawn',
@@ -299,7 +304,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Lao',
         email: 'pimchanok.l@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-15T17:52:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-15T17:55:00.000Z'),
         signatureKind: 'typed' as const,
         signatureRef: 'Pimchanok Lao',
@@ -314,7 +319,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Yim',
         email: 'somsak.y@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-15T13:38:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-15T13:40:00.000Z'),
         signatureKind: 'drawn' as const,
         signatureRef: 'demo-somsak-drawn',
@@ -331,7 +336,7 @@ export async function seed(targetDb: NodePgDatabase<typeof schema>) {
         lastName: 'Phong',
         email: 'ratree.p@lotustelecom.example',
         emailVerifiedAt: new Date('2026-06-14T09:02:00.000Z'),
-        consentTextVersion: 'v0-draft',
+        consentTextVersion: CONSENT_VERSION,
         consentAt: new Date('2026-06-14T09:05:00.000Z'),
         signatureKind: 'typed' as const,
         signatureRef: 'Ratree Phong',

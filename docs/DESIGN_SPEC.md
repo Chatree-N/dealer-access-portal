@@ -26,7 +26,7 @@
 - **Page 1:** "Enter your branch code", "Used to verify your eligibility to join the Line OpenChat group."
 - **Page 2:** "Your details", "Tell us who should receive the invite."
 - **Page 2 (Verify):** "Verify your email", "Enter the 6-digit code we sent to [email]."
-- **Page 3:** "Consent & signature", "Review the terms, confirm, and sign to submit."
+- **Page 3:** "Consent & signature", "Review the terms, confirm, and sign to submit." The notice box is titled "Consent & Privacy Notice (v1)"; checkbox: "I have read and agree to the Consent & Privacy Notice above."; side-panel footer: "Your details are used only to verify your eligibility and arrange access."
 - **Page 4 (Success):** "Request submitted", "We'll review your details and email the Line OpenChat invite link to [email]." (Invite link is NEVER shown here).
 - **Admin Statuses:** "Pending review", "Approved", "Invite sent", "Rejected"
 - **Inputs:** "Branch code", "First name", "Last name", "Email address", "Verification code", "Signature (typed)"
@@ -72,7 +72,7 @@
 5. **Buttons name the action:** "Verify branch code", "Verify email", "Submit request" instead of a generic "Next".
 6. **Inline errors that say how to fix:** Errors replace the helper text, use an icon and the "Error:" prefix, and give the correct format or a next step.
 7. **Accessible by default:** Contrast of 4.5:1 or higher, including placeholders. Visible focus rings, 44–48px targets, labels tied to inputs, numeric/email keyboards, aria-live lookup results, and a typed-name option instead of drawing a signature.
-8. **Trust cues near consent:** The PDPA statement and Privacy Policy link sit right next to the checkbox, with a clear purpose for the data.
+8. **Trust cues near consent:** The full PDPA-aligned Consent & Privacy Notice (ADR 21) is shown in a keyboard-scrollable region directly above the checkbox, stating what is collected, why and for how long.
 9. **Verify before we send:** Invites go only to an email proven with a 6-digit code: resend countdown, limited attempts, clear wrong-code errors.
 10. **Don't leak what you protect:** The lookup shows a masked preview (Lotus… / LOTUS…), is rate-limited, and returns the same generic message for unknown codes.
 11. **Everything is auditable:** Every lookup, verification, consent, approval, rejection, and resend is logged with who, when, and what.
