@@ -405,7 +405,7 @@ export function RequestForm({ initialState = {} }: { initialState?: FormInitialS
         <div className="flex-1 pt-7 px-14 pb-10 flex flex-col min-w-0">
           <div className="flex justify-end items-center gap-1.5 text-[14px] text-[#6B7280] whitespace-nowrap">
             <span>Need help?</span>
-            <a href="#" className="text-[#6D3FE0] font-semibold no-underline">Contact the team</a>
+            <a href="mailto:privacy@lotustelecom.example" className="text-[#6D3FE0] font-semibold no-underline">Contact the team</a>
           </div>
           <div className="flex-1 flex flex-col gap-5 relative pt-7">
             {/* Step 1 */}
@@ -456,7 +456,7 @@ export function RequestForm({ initialState = {} }: { initialState?: FormInitialS
                       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-none mt-[2px]"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>
                       <div className="flex flex-col gap-[2px] min-w-0 text-[15px] leading-[22px] text-[#111827]">
                         <div className="font-bold">Branch not found</div>
-                        <div>Sure the code is right? <a href="#" className="text-[#6D3FE0] font-semibold no-underline">Contact the team</a> to add your branch.</div>
+                        <div>Sure the code is right? <a href="mailto:privacy@lotustelecom.example" className="text-[#6D3FE0] font-semibold no-underline">Contact the team</a> to add your branch.</div>
                       </div>
                     </div>
                   )}
@@ -560,7 +560,7 @@ export function RequestForm({ initialState = {} }: { initialState?: FormInitialS
                             form2.setValue('email', '');
                             setDuplicateError("");
                           }} className="whitespace-nowrap min-h-[40px] px-[14px] rounded-[10px] border border-[#6D3FE0] bg-[#FFFFFF] text-[#6D3FE0] font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[rgba(109,63,224,.3)] hover:bg-[#F5F3FF]">Use a different email</button>
-                          <a href="#" className="text-[#6D3FE0] font-semibold text-[14px] whitespace-nowrap">Contact the team</a>
+                          <a href="mailto:privacy@lotustelecom.example" className="text-[#6D3FE0] font-semibold text-[14px] whitespace-nowrap">Contact the team</a>
                         </div>
                       </div>
                     </div>

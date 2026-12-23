@@ -32,6 +32,8 @@ export const CONSENT_SECTIONS: ConsentSection[] = [
           'Your signature (drawn or typed)',
           'The date, time and version of this consent',
           'For security only: a hashed form of your IP address and your browser type',
+          'Our review of your request: the decision, the reviewer, and a reason if it is rejected',
+          'A log of status changes on your request (for example submitted, approved, invite sent)',
         ],
       },
       {
