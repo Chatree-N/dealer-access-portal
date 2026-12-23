@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "requests_branch_email_pending_idx" ON "requests" USING btree ("branch_id",lower("email")) WHERE "requests"."status" = 'pending_review';

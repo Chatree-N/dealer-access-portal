@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --color-primary: #00B900;
+  --color-primary-hover: #009F00;
+  --color-background: #F3F4F6;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #0F1220;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+  --color-error: #EF4444;
+  --color-error-bg: #FEF2F2;
+  --color-success-bg: #DCF5E7;
+  --color-warning-bg: #FFFBEB;
+
+  --radius-xl: 12px;
+  --shadow-card: 0px 4px 20px rgba(0, 0, 0, 0.05);
+
+  /* Admin tokens (design/admin/27-components-5a). --font-sans and --shadow-card already exist above. */
+  --color-brand-600: #7C3AED;
+  --color-brand-700: #6D28D9;
+  --color-brand-50: #F5F3FF;
+  --color-ink: #0F172A;
+  --color-muted: #536075;
+  --color-line: #E2E8F0;
+  --color-page: #F8FAFC;
+  --color-warn-bg: #FEF3C7;
+  --color-warn-fg: #92400E;
+  --color-attn-bg: #FFEDD5;
+  --color-attn-fg: #9A3412;
+  --color-ok-bg: #DCFCE7;
+  --color-ok-fg: #166534;
+  --color-bad-bg: #FEE2E2;
+  --color-bad-fg: #991B1B;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --shadow-dialog: 0 24px 60px rgb(15 23 42 / 0.3);
+
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
